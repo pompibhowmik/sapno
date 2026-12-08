@@ -22,7 +22,7 @@ button{cursor:pointer}
 h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.18;color:var(--green)}
 h2{font-size:clamp(2rem,4.2vw,3.1rem)}
 h3{font-size:1.35rem}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin-left:auto;margin-right:auto}
 section{padding:clamp(64px,9vw,118px) 0}
 .lead{color:var(--muted);max-width:54ch;margin-top:16px}
 .head{margin-bottom:48px}
@@ -240,6 +240,18 @@ main>section,main>div{overflow-x:clip}
 .float{transition:transform .25s,opacity .3s,visibility .3s}
 @media(max-width:640px){.js .reveal.from-left{translate:-28px 0}.js .reveal.from-right{translate:28px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.ticker{flex-wrap:wrap;width:auto;justify-content:center}.ticker ul{flex-wrap:wrap!important;justify-content:center}.ticker ul+ul,.ticker li[aria-hidden],.line2,.pause{display:none!important}.js .reveal{translate:0 0!important;opacity:1}}
+
+/* Phone safety: nothing may sit past the screen edge, with fallbacks for older mobile browsers */
+html,body{max-width:100%;overflow-x:hidden}
+main>section,main>div:not(.strip){overflow-x:hidden;overflow-x:clip}
+.strip{max-width:100%;overflow:hidden}
+.hero-grid>*,.about>*,.visit>*,.services>*,.rooms>*,.quotes>*,.dishes>*,.gallery>*,.stats>*,.foot>*,form>*{min-width:0}
+@media(max-width:980px){
+.js .reveal.from-left,.js .reveal.from-right{translate:0 24px}
+.js .reveal.in.from-left,.js .reveal.in.from-right{translate:0 0}
+.hero h1 b,.hero h1 span,#dishes li{animation-name:fade}
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
